@@ -15,11 +15,13 @@ export function useForm(initial, rules) {
     setErrors((er) => ({ ...er, [name]: rules[name]?.(value) ?? '' }));
   };
 
+  const set = (name, value) => setValues((v) => ({ ...v, [name]: value }));
+
   const validate = () => {
     const next = Object.fromEntries(Object.keys(rules).map((k) => [k, rules[k](values[k])]));
     setErrors(next);
     return !Object.values(next).some(Boolean);
   };
 
-  return { values, errors, change, blur, validate };
+  return { values, errors, change, blur, set, validate };
 }

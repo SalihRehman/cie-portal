@@ -11,6 +11,7 @@ import './styles/layout.css';
 import './styles/forms.css';
 import './styles/components.css';
 import './styles/pages.css';
+import './styles/crud.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
