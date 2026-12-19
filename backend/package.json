@@ -1,0 +1,16 @@
+{
+  "name": "cie-portal-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "migrate": "node src/utils/migrate.js",
+    "seed": "node seeds/seed.js",
+    "db:reset": "npm run migrate && npm run seed"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "pg": "^8.12.0"
+  }
+}
