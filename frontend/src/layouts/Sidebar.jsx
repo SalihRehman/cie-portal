@@ -1,8 +1,14 @@
 import { NavLink } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { navItems } from './navItems.js';
+import { useAuth } from '../contexts/AuthContext.jsx';
 
 export default function Sidebar({ collapsed, open, onClose }) {
+  const { user } = useAuth();
+  const items = navItems.filter(
+    (i) => (!i.auth || user) && (!i.roles || (user && i.roles.includes(user.role)))
+  );
+
   return (
     <>
       <div className={`scrim${open ? ' scrim--visible' : ''}`} onClick={onClose} aria-hidden="true" />
@@ -13,7 +19,7 @@ export default function Sidebar({ collapsed, open, onClose }) {
         </div>
         <nav aria-label="Main">
           <ul className="sidebar__list">
-            {navItems.map((item) => (
+            {items.map((item) => (
               <li key={item.to}>
                 <NavLink to={item.to} end={item.to === '/'} className="sidebar__link" title={collapsed ? item.label : undefined}>
                   <Icon d={item.icon} />
