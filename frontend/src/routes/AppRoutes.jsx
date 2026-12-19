@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import AppLayout from '../layouts/AppLayout.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
 
+
 const Home = lazy(() => import('../pages/Home.jsx'));
 const Login = lazy(() => import('../pages/Login.jsx'));
 const Register = lazy(() => import('../pages/Register.jsx'));
@@ -17,10 +18,10 @@ const Improvements = lazy(() => import('../pages/Improvements.jsx'));
 const ImprovementNew = lazy(() => import('../pages/ImprovementNew.jsx'));
 const Placeholder = lazy(() => import('../pages/Placeholder.jsx'));
 const NotFound = lazy(() => import('../pages/NotFound.jsx'));
+const Gates = lazy(() => import('../pages/Gates.jsx'));
+const GateDetail = lazy(() => import('../pages/GateDetail.jsx'));
 
 const memberPlaceholders = [
-  ['gates', 'Quality Gates'],
-  ['gates/:stage', 'Gate Detail'],
   ['dashboard', 'Dashboard'],
   ['tests', 'Test Results'],
 ];
@@ -40,6 +41,8 @@ export default function AppRoutes() {
           <Route path="quality-model" element={<QualityModel />} />
           <Route path="about" element={<About />} />
           <Route element={<ProtectedRoute />}>
+          <Route path="gates" element={<Gates />} />
+<Route path="gates/:stage" element={<GateDetail />} />
             <Route path="state-machine" element={<StateMachine />} />
             <Route path="state-machine/:contentId" element={<StateHistory />} />
             <Route path="defects" element={<Defects />} />

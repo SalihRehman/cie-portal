@@ -12,6 +12,7 @@ import './styles/forms.css';
 import './styles/components.css';
 import './styles/pages.css';
 import './styles/crud.css';
+import './styles/gates.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
