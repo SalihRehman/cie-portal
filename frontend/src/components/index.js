@@ -20,3 +20,4 @@ export { default as StatCard } from './StatCard.jsx';
 export { default as Tabs } from './Tabs.jsx';
 export { default as Timeline } from './Timeline.jsx';
 export { default as Toast } from './Toast.jsx';
+export { default as QueryError } from './QueryError.jsx';

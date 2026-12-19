@@ -6,31 +6,27 @@ import ProtectedRoute from './ProtectedRoute.jsx';
 const Home = lazy(() => import('../pages/Home.jsx'));
 const Login = lazy(() => import('../pages/Login.jsx'));
 const Register = lazy(() => import('../pages/Register.jsx'));
+const QualityModel = lazy(() => import('../pages/QualityModel.jsx'));
+const About = lazy(() => import('../pages/About.jsx'));
+const StateMachine = lazy(() => import('../pages/StateMachine.jsx'));
+const StateHistory = lazy(() => import('../pages/StateHistory.jsx'));
+const Defects = lazy(() => import('../pages/Defects.jsx'));
+const DefectNew = lazy(() => import('../pages/DefectNew.jsx'));
+const DefectDetail = lazy(() => import('../pages/DefectDetail.jsx'));
+const Improvements = lazy(() => import('../pages/Improvements.jsx'));
+const ImprovementNew = lazy(() => import('../pages/ImprovementNew.jsx'));
 const Placeholder = lazy(() => import('../pages/Placeholder.jsx'));
 const NotFound = lazy(() => import('../pages/NotFound.jsx'));
 
-const publicPages = [
-  ['quality-model', 'Quality Model'],
-  ['about', 'About'],
-];
-const memberPages = [
+const memberPlaceholders = [
   ['gates', 'Quality Gates'],
   ['gates/:stage', 'Gate Detail'],
   ['dashboard', 'Dashboard'],
-  ['defects', 'Defects'],
-  ['defects/:id', 'Defect Detail'],
-  ['state-machine', 'State Machine'],
-  ['state-machine/:contentId', 'Content History'],
   ['tests', 'Test Results'],
-  ['improvements', 'Improvements'],
 ];
-const editorPages = [
-  ['defects/new', 'New Defect'],
-  ['improvements/new', 'New Improvement'],
-];
-const adminPages = [['admin/users', 'User Management']];
+const adminPlaceholders = [['admin/users', 'User Management']];
 
-const render = (list) =>
+const placeholders = (list) =>
   list.map(([path, title]) => <Route key={path} path={path} element={<Placeholder title={title} />} />);
 
 export default function AppRoutes() {
@@ -41,10 +37,21 @@ export default function AppRoutes() {
           <Route index element={<Home />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
-          {render(publicPages)}
-          <Route element={<ProtectedRoute />}>{render(memberPages)}</Route>
-          <Route element={<ProtectedRoute roles={['admin', 'editor']} />}>{render(editorPages)}</Route>
-          <Route element={<ProtectedRoute roles={['admin']} />}>{render(adminPages)}</Route>
+          <Route path="quality-model" element={<QualityModel />} />
+          <Route path="about" element={<About />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="state-machine" element={<StateMachine />} />
+            <Route path="state-machine/:contentId" element={<StateHistory />} />
+            <Route path="defects" element={<Defects />} />
+            <Route path="defects/:id" element={<DefectDetail />} />
+            <Route path="improvements" element={<Improvements />} />
+            {placeholders(memberPlaceholders)}
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'editor']} />}>
+            <Route path="defects/new" element={<DefectNew />} />
+            <Route path="improvements/new" element={<ImprovementNew />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin']} />}>{placeholders(adminPlaceholders)}</Route>
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

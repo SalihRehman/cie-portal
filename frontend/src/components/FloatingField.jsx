@@ -1,8 +1,8 @@
-export default function FloatingField({ id, label, error, hint, ...props }) {
+export default function FloatingField({ id, label, error, hint, as: Tag = 'input', ...props }) {
   const descId = `${id}-desc`;
   return (
     <div className={`field${error ? ' field--error' : ''}`}>
-      <input
+      <Tag
         id={id}
         className="field__input"
         placeholder=" "
