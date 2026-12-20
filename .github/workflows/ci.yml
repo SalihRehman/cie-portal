@@ -1,10 +1,72 @@
 name: CI
+
 on:
   push:
-    branches: [main]
+    branches: [main, 'step-*']
   pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  placeholder:
+  backend:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cie
+          POSTGRES_PASSWORD: cie
+          POSTGRES_DB: cie_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U cie"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://cie:cie@localhost:5432/cie_test
+      JWT_SECRET: ci-only-secret
+      NODE_ENV: test
+      PORT: 4000
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run migrate
+      - run: npm run seed
+      - name: Smoke test API
+        run: |
+          node src/server.js &
+          for i in $(seq 1 20); do curl -sf localhost:4000/api/health && break; sleep 1; done
+          TOKEN=$(curl -sf -X POST localhost:4000/api/auth/login -H 'Content-Type: application/json' \
+            -d '{"email":"admin@acme.test","password":"Password123!"}' | node -pe 'JSON.parse(require("fs").readFileSync(0)).token')
+          for path in defects gates publishing/success-rate tests/results defects/summary dashboard/activity admin/users; do
+            curl -sf -H "Authorization: Bearer $TOKEN" "localhost:4000/api/$path" > /dev/null || { echo "FAIL /api/$path"; exit 1; }
+            echo "ok /api/$path"
+          done
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

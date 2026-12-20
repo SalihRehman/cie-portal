@@ -21,7 +21,7 @@ import { api } from '../services/api.js';
 import { GATES, label } from '../utils/domain.js';
 import { fmtDate } from '../utils/format.js';
 import { STATUS, fmtValue, meets } from '../utils/gates.js';
-import { EDITOR_ROLES, opts } from '../utils/options.js';
+import { EDITOR_ROLES } from '../utils/options.js';
 
 const num = (v) => (v.trim() !== '' && Number.isFinite(Number(v)) && Number(v) >= 0 ? '' : 'Enter a non-negative number');
 
