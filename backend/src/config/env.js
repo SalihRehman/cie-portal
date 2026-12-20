@@ -12,5 +12,5 @@ export const env = {
   databaseUrl: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '1d',
-  corsOrigins: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map((s) => s.trim()),
+  corsOrigins: (process.env.CORS_ORIGIN || 'http://localhost:5173,http://localhost:5174').split(',').map((s) => s.trim()),
 };

@@ -13,6 +13,7 @@ import './styles/components.css';
 import './styles/pages.css';
 import './styles/crud.css';
 import './styles/gates.css';
+import './styles/dashboard.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
